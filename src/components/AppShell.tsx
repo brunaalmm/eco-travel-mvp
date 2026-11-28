@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { memo, type ReactNode } from "react";
-import { Compass, Map, Leaf, Award, Bot, Info, Eye, LogOut, UserRound } from "lucide-react";
+import { Compass, Map, Leaf, Award, Bot, Info, LogOut, UserRound } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 const nav = [
@@ -10,6 +10,7 @@ const nav = [
   { to: "/ecobot", label: "EcoBot", icon: Bot },
   { to: "/creditos", label: "Créditos", icon: Award },
 ] as const;
+
 const BottomNavbar = memo(function BottomNavbar() {
   return (
     <nav className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-[400px] -translate-x-1/2 rounded-full bg-forest p-1.5 shadow-float md:hidden">
@@ -107,13 +108,12 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
               <UserRound className="h-4 w-4" />
             </Link>
             <Link
-              to="/perfil"
-              hash="accessibility"
-              aria-label="Acessibilidade"
-              title="Acessibilidade"
-              className="grid h-9 w-9 place-items-center rounded-full hover:bg-forest-foreground/10"
+              to="/sobre"
+              aria-label="Sobre o EcoTravel"
+              title="Sobre"
+              className="grid h-9 w-9 place-items-center rounded-full hover:bg-forest-foreground/10 data-[status=active]:bg-leaf"
             >
-              <Eye className="h-4 w-4" />
+              <Info className="h-4 w-4" />
             </Link>
             <Link
               to="/"
