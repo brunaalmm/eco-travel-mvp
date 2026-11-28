@@ -121,7 +121,7 @@ function EcoBotPage() {
                   key={suggestion}
                   type="button"
                   onClick={() => send(suggestion)}
-                  className="shrink-0 rounded-full bg-accent px-3.5 py-2 text-left text-xs font-medium text-primary transition-colors duration-150 hover:bg-leaf/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                  className="shrink-0 rounded-full bg-accent px-3 py-1 text-left text-xs font-semibold text-forest transition-colors duration-150 hover:bg-leaf/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring dark:bg-forest dark:text-leaf"
                 >
                   {suggestion}
                 </button>
