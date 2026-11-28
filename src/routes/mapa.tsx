@@ -209,7 +209,7 @@ function Mapa() {
           {dest && (
             <>
               <div className="mt-4">
-                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-forest">
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-forest dark:bg-forest dark:text-leaf">
                   {isLocal ? "Roteiro Local" : "Circuito entre destinos"}
                 </span>
               </div>
