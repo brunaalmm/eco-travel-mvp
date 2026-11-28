@@ -68,8 +68,89 @@ function Mapa() {
   return (
     <AppShell title="Mapa">
       <div className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-12 lg:items-start lg:gap-8 lg:pt-6 lg:pb-8">
-        {/* Coluna Esquerda no Desktop (todo o resto) */}
-        <div className="relative order-2 px-5 pt-6 pb-8 md:mx-auto md:max-w-3xl md:px-0 lg:order-1 lg:col-span-7 lg:mx-0 lg:max-w-none lg:pt-0 lg:pb-0">
+        {/* Mapa Esquemático: em cima no celular/tablet, à direita no desktop */}
+        <div className="relative h-[340px] w-full overflow-hidden bg-sea md:mt-6 md:h-[460px] md:rounded-3xl lg:sticky lg:top-6 lg:order-2 lg:col-span-5 lg:mt-0 lg:h-[520px]">
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-0 h-full w-full">
+            <path d="M0 0 H100 V8 C88 14 84 22 76 30 C66 38 58 40 52 48 C44 56 34 62 24 70 C16 76 8 86 0 92 Z" className="fill-sand" />
+            <path d="M0 0 H100 V3 C86 8 80 18 72 24 C62 32 50 36 44 44 C38 50 26 56 16 64 C10 70 4 76 0 80 Z" className="fill-accent" />
+            {routeLine && (
+              <>
+                <path
+                  d={routeLine}
+                  fill="none"
+                  stroke="#fff9f3"
+                  strokeWidth="4"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  data-route-line
+                  d={routeLine}
+                  fill="none"
+                  stroke="#5f9b5f"
+                  strokeWidth="1.75"
+                  strokeDasharray="2 2"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </>
+            )}
+          </svg>
+          {destinations.map((x) => {
+            const isDestinationPin = x.id === dest?.id;
+            const isOriginPin = isCrossRoute && x.id === origin?.id;
+            const isRoutePin = isCrossRoute && (isOriginPin || isDestinationPin);
+            const isHighlighted = isCrossRoute ? isRoutePin : isDestinationPin;
+            const number = isCrossRoute
+              ? isOriginPin
+                ? "1"
+                : isDestinationPin
+                  ? "2"
+                  : null
+              : null;
+
+            return (
+              <Button
+                key={x.id}
+                variant="ghost"
+                aria-label={`Selecionar ${x.name}`}
+                aria-pressed={sel === x.id}
+                data-route-marker={x.id}
+                data-highlighted={isHighlighted}
+                onClick={() => {
+                  setSel(x.id);
+                  setMode(null);
+                }}
+                style={{ left: `${x.map.x}%`, top: `${x.map.y}%` }}
+                className={`absolute ${isHighlighted ? "z-20 opacity-100" : "z-10 opacity-55"} block h-auto -translate-x-1/2 -translate-y-1/2 rounded-full p-0 text-center transition-opacity`}
+              >
+                <span className={`relative mx-auto block h-10 w-10 overflow-hidden rounded-full border-2 shadow-float transition-transform duration-150 lg:h-16 lg:w-16 ${isHighlighted ? "scale-110 border-leaf" : "border-card"}`}>
+                  <img
+                    src={x.image}
+                    alt={x.name}
+                    width={1024}
+                    height={768}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                {number && (
+                  <span
+                    data-route-number={number}
+                    className={`absolute -right-1 -top-1 z-20 grid h-6 w-6 place-items-center rounded-full text-[11px] font-bold ${number === "1" ? "bg-forest text-forest-foreground" : "bg-leaf text-leaf-foreground"}`}
+                  >
+                    {number}
+                  </span>
+                )}
+                <span className="pointer-events-none absolute left-1/2 top-full mt-1 block max-w-[5.5rem] -translate-x-1/2 truncate rounded-full bg-card px-1.5 py-0.5 text-[9px] font-semibold shadow-soft lg:text-xs">{x.name}</span>
+              </Button>
+            );
+          })}
+          <span className="absolute bottom-8 right-4 left-4 text-right text-[10px] font-semibold uppercase text-forest/60">Mapa esquemático · sem navegação</span>
+        </div>
+
+        {/* Restante do conteúdo: embaixo no celular/tablet, à esquerda no desktop */}
+        <div className="relative px-5 pt-6 pb-8 md:mx-auto md:max-w-3xl md:px-0 lg:order-1 lg:col-span-7 lg:mx-0 lg:max-w-none lg:pt-0 lg:pb-0">
           <Step n={1} title="Ponto de partida" done={!!origin} />
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <button
@@ -179,87 +260,6 @@ function Mapa() {
               )}
             </section>
           )}
-        </div>
-
-        {/* Coluna Direita no Desktop (Mapa Esquemático) */}
-        <div className="relative order-1 h-[340px] w-full overflow-hidden bg-sea md:mt-6 md:h-[460px] md:rounded-3xl lg:sticky lg:top-6 lg:order-2 lg:col-span-5 lg:mt-0 lg:h-[520px]">
-          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-0 h-full w-full">
-            <path d="M0 0 H100 V8 C88 14 84 22 76 30 C66 38 58 40 52 48 C44 56 34 62 24 70 C16 76 8 86 0 92 Z" className="fill-sand" />
-            <path d="M0 0 H100 V3 C86 8 80 18 72 24 C62 32 50 36 44 44 C38 50 26 56 16 64 C10 70 4 76 0 80 Z" className="fill-accent" />
-            {routeLine && (
-              <>
-                <path
-                  d={routeLine}
-                  fill="none"
-                  stroke="#fff9f3"
-                  strokeWidth="4"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  data-route-line
-                  d={routeLine}
-                  fill="none"
-                  stroke="#5f9b5f"
-                  strokeWidth="1.75"
-                  strokeDasharray="2 2"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </>
-            )}
-          </svg>
-          {destinations.map((x) => {
-            const isDestinationPin = x.id === dest?.id;
-            const isOriginPin = isCrossRoute && x.id === origin?.id;
-            const isRoutePin = isCrossRoute && (isOriginPin || isDestinationPin);
-            const isHighlighted = isCrossRoute ? isRoutePin : isDestinationPin;
-            const number = isCrossRoute
-              ? isOriginPin
-                ? "1"
-                : isDestinationPin
-                  ? "2"
-                  : null
-              : null;
-
-            return (
-              <Button
-                key={x.id}
-                variant="ghost"
-                aria-label={`Selecionar ${x.name}`}
-                aria-pressed={sel === x.id}
-                data-route-marker={x.id}
-                data-highlighted={isHighlighted}
-                onClick={() => {
-                  setSel(x.id);
-                  setMode(null);
-                }}
-                style={{ left: `${x.map.x}%`, top: `${x.map.y}%` }}
-                className={`absolute ${isHighlighted ? "z-20 opacity-100" : "z-10 opacity-55"} block h-auto -translate-x-1/2 -translate-y-1/2 rounded-full p-0 text-center transition-opacity`}
-              >
-                <span className={`relative mx-auto block h-10 w-10 overflow-hidden rounded-full border-2 shadow-float transition-transform duration-150 lg:h-16 lg:w-16 ${isHighlighted ? "scale-110 border-leaf" : "border-card"}`}>
-                  <img
-                    src={x.image}
-                    alt={x.name}
-                    width={1024}
-                    height={768}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-                {number && (
-                  <span
-                    data-route-number={number}
-                    className={`absolute -right-1 -top-1 z-20 grid h-6 w-6 place-items-center rounded-full text-[11px] font-bold ${number === "1" ? "bg-forest text-forest-foreground" : "bg-leaf text-leaf-foreground"}`}
-                  >
-                    {number}
-                  </span>
-                )}
-                <span className="pointer-events-none absolute left-1/2 top-full mt-1 block max-w-[5.5rem] -translate-x-1/2 truncate rounded-full bg-card px-1.5 py-0.5 text-[9px] font-semibold shadow-soft lg:text-xs">{x.name}</span>
-              </Button>
-            );
-          })}
-          <span className="absolute bottom-8 right-4 left-4 text-right text-[10px] font-semibold uppercase text-forest/60">Mapa esquemático · sem navegação</span>
         </div>
       </div>
     </AppShell>
