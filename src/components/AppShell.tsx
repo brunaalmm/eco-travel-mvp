@@ -127,7 +127,7 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
         </div>
       </header>
       <main
-        className={`mx-auto w-full flex-1 md:max-w-5xl md:px-6 lg:max-w-7xl lg:px-10 ${isEcoBot ? "min-h-0 pb-20 md:pb-0" : "pb-28 md:pb-0"}`}
+        className={`mx-auto w-full flex-1 md:max-w-5xl md:px-6 lg:max-w-7xl lg:px-10 ${isEcoBot ? "min-h-0 pb-20 md:pb-0" : "pb-28 md:pb-12"}`}
       >
         {children}
       </main>
