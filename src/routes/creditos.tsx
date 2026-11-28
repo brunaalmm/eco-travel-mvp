@@ -109,7 +109,7 @@ function Creditos() {
           <p className="text-xs uppercase tracking-wider opacity-70">Seus créditos verdes</p>
           <p className="mt-1 font-display text-5xl font-semibold">{credits}</p>
           <p className="mt-2 max-w-[60%] text-sm opacity-80">
-            {next ? `Faltam ${next.goal - credits} para desbloquear “${next.title}”.` : "Você desbloqueou tudo! 🎉"}
+            {next ? `Faltam ${next.goal - credits} para desbloquear “${next.title}”.` : "Você desbloqueou tudo!"}
           </p>
           <div className="mt-4 h-2 max-w-[65%] rounded-full bg-forest-foreground/20">
             <div className="h-full rounded-full bg-leaf" style={{ width: `${Math.min(100, (credits / max) * 100)}%` }} />
@@ -118,7 +118,6 @@ function Creditos() {
 
         <p className="mt-5 text-sm text-muted-foreground">Ganhe créditos usando a calculadora de carbono (transporte limpo vale mais), conversando com o EcoBot e concluindo metas diárias.</p>
 
-        {/* Metas de compromisso ambiental */}
         <div className="mt-7">
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-xl font-semibold">Metas de compromisso ambiental</h2>
