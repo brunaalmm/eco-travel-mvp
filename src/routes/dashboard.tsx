@@ -35,6 +35,8 @@ function Shell() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isSettingsPage = pathname === "/dashboard/configuracoes";
   const [greeting, setGreeting] = useState(() => dashboardGreeting());
+  const [selectedState, setSelectedState] = useState("SP");
+  const showEmptyState = selectedState !== "SP" && !isSettingsPage;
 
   useEffect(() => {
     const timer = window.setInterval(() => setGreeting(dashboardGreeting()), 60_000);
@@ -61,14 +63,35 @@ function Shell() {
       </div>
     </header>
     <main className="mx-auto max-w-6xl px-5 pb-32 pt-8 sm:px-8 lg:pb-12">
-      {!isSettingsPage && <>
+      <div className="mb-6 flex items-center gap-2">
+        <label htmlFor="manager-state" className="text-sm font-medium">Estado (UF)</label>
+        <select
+          id="manager-state"
+          value={selectedState}
+          onChange={(event) => setSelectedState(event.target.value)}
+          className="min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
+        >
+          <option value="SP">São Paulo (SP)</option>
+          <option value="RJ">Rio de Janeiro (RJ)</option>
+          <option value="BA">Bahia (BA)</option>
+          <option value="AM">Amazonas (AM)</option>
+        </select>
+      </div>
+      {!isSettingsPage && !showEmptyState && <>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div><h1 className="font-display text-3xl font-semibold tracking-normal sm:text-4xl">{greeting}</h1><p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">Monitorização da pegada de carbono no Estado de São Paulo</p></div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4" />São Paulo, Brasil</div>
         </div>
         <br />
       </>}
-      <Outlet />
+      {showEmptyState ? (
+        <div className="flex min-h-64 items-center justify-center">
+          <div className="w-full max-w-md rounded-lg bg-forest p-6 text-center text-forest-foreground">
+            <p role="status">Sem roteiros e dados existentes nesse Estado</p>
+            <Button variant="forest" className="mt-6" onClick={() => setSelectedState("SP")}>Voltar para SP</Button>
+          </div>
+        </div>
+      ) : <Outlet />}
     </main>
     <nav aria-label="Navegação do Gestor" className="dashboard-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-forest-foreground/15 bg-forest text-forest-foreground shadow-float lg:hidden"><div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2 pt-2">
       {nav.map(({ to, label, icon: Icon, exact }) => <Link key={to} to={to} aria-label={label} activeOptions={{ exact }} className="flex h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-lg text-center text-[8px] leading-3 text-forest-foreground/65 data-[status=active]:bg-forest-foreground/10 data-[status=active]:text-dashboard-chart-1"><Icon className="h-5 w-5 shrink-0" /><span>{label === "Aprovação de Roteiros" ? "Aprovação" : label}</span></Link>)}
