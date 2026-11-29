@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { Download, X } from "lucide-react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
-
-let installationToastShown = false;
 
 export function PwaInstallPrompt() {
   const [isMobile, setIsMobile] = useState(false);
@@ -37,9 +34,6 @@ export function PwaInstallPrompt() {
         (navigator as Navigator & { standalone?: boolean }).standalone === true;
       setIsInstalled(standaloneDisplay.matches || isIosStandalone);
     };
-    let installedBeforeThisPage = standaloneDisplay.matches ||
-      ("standalone" in navigator &&
-        (navigator as Navigator & { standalone?: boolean }).standalone === true);
     const handleBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
       setDeferredPrompt(event as BeforeInstallPromptEvent);
@@ -47,10 +41,6 @@ export function PwaInstallPrompt() {
     const handleInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
-      if (installedBeforeThisPage || installationToastShown) return;
-      installedBeforeThisPage = true;
-      installationToastShown = true;
-      toast.success("EcoTravel instalado com sucesso!", { id: "ecotravel-install-success" });
     };
 
     updateMobile();

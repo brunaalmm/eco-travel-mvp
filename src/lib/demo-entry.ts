@@ -11,6 +11,7 @@ const demoStorageKeys = [
   "ecotravel-preferences-v1",
   "ecotravel-tips-v1",
   "ecotravel-credits",
+  "ecotravel-daily-goals-v1",
 ];
 
 export function clearDemoBrowserData() {

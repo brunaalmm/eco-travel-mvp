@@ -68,12 +68,12 @@ function Destino() {
         </Link>
       </div>
       <div className="relative -mt-8 rounded-t-[2rem] bg-background px-5 pt-6 pb-8 lg:mx-auto lg:max-w-3xl lg:px-10">
-        <div className="mb-4"><AccessibleContent key={d.id} title={d.name} text={destinationDescription(d)} route /></div>
         <div className="flex min-w-0 items-center justify-between gap-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary min-w-0 truncate">{d.region}</span>
           {d.rating > 0 && <span className="flex items-center gap-1 text-sm"><Star className="h-4 w-4 fill-warning text-warning" /><b>{d.rating.toFixed(1)}</b><span className="text-[10px] text-muted-foreground">nota demonstrativa</span></span>}
         </div>
         <h1 className="mt-1 break-words text-2xl sm:text-3xl font-semibold">{d.name}</h1>
+        <div className="mt-6"><AccessibleContent key={d.id} title={d.name} text={destinationDescription(d)} route /></div>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d.summary}</p>
 
         <div className="mt-5 grid grid-cols-2 gap-2 min-[400px]:grid-cols-4">
