@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BadgeCheck, CalendarDays, FileText, LayoutDashboard, LogOut, MapPin, Route as RouteIcon, Settings } from "lucide-react";
+import { ArrowLeft, BadgeCheck, CalendarDays, FileText, LayoutDashboard, LogOut, MapPin, MapPinned, Route as RouteIcon, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DashboardProvider, useDashboard } from "@/components/DashboardContext";
 import { dashboardGreeting } from "@/lib/dashboard-greeting";
@@ -86,9 +86,12 @@ function Shell() {
       </>}
       {showEmptyState ? (
         <div className="flex min-h-64 items-center justify-center">
-          <div className="w-full max-w-md rounded-lg bg-forest p-6 text-center text-forest-foreground">
-            <p role="status">Sem roteiros e dados existentes nesse Estado</p>
-            <Button variant="forest" className="mt-6" onClick={() => setSelectedState("SP")}>Voltar para SP</Button>
+          <div className="w-full max-w-md rounded-lg border border-forest/40 bg-background px-6 py-8 text-center text-foreground shadow-soft">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-forest/10 text-forest">
+              <MapPinned className="h-7 w-7" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <p role="status" className="mx-auto max-w-xs font-display text-lg font-medium leading-relaxed">Sem roteiros e dados existentes nesse Estado</p>
+            <Button variant="forest" className="mt-6" onClick={() => setSelectedState("SP")}><ArrowLeft aria-hidden="true" />Voltar para SP</Button>
           </div>
         </div>
       ) : <Outlet />}
